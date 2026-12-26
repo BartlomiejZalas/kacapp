@@ -4,9 +4,13 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { LessonResult } from './LessonResult';
 import { ExerciseShell } from './ExerciseShell';
 import { EmptyState } from './EmptyState';
-import { useTTS } from '../hooks/useTTS';
+import { useTTS, stopSpeaking } from '../hooks/useTTS';
 import { shuffle } from '../utils/shuffle';
+import { splitIntoRounds } from '../utils/rounds';
 import { markSubLessonDone } from '../utils/progress';
+
+/** Na ekranie telefonu więcej par naraz oznacza przewijanie w poszukiwaniu kafelka. */
+const PAIRS_PER_ROUND = 6;
 
 interface MatchProps {
   words: Word[];
@@ -22,7 +26,8 @@ interface Item {
 }
 
 export const SubLessonMatch: React.FC<MatchProps> = ({ words, lessonId, onComplete }) => {
-  const [round, setRound] = useState(0);
+  const [attempt, setAttempt] = useState(0);
+  const [roundIndex, setRoundIndex] = useState(0);
   const [selectedPl, setSelectedPl] = useState<Item | null>(null);
   const [selectedRu, setSelectedRu] = useState<Item | null>(null);
   const [matchedPairIds, setMatchedPairIds] = useState<string[]>([]);
@@ -32,19 +37,21 @@ export const SubLessonMatch: React.FC<MatchProps> = ({ words, lessonId, onComple
   const timers = useRef<number[]>([]);
   const { speak } = useTTS();
 
-  const columns = useMemo(() => {
-    // round w zależnościach: „Powtórz ćwiczenie” tasuje kafelki od nowa.
-    void round;
-    return {
-      pl: shuffle(words.map((w) => ({ id: `pl-${w.ru}`, text: w.pl, type: 'pl' as const, pairId: w.ru }))),
-      ru: shuffle(words.map((w) => ({ id: `ru-${w.ru}`, text: w.ru, type: 'ru' as const, pairId: w.ru }))),
-    };
-  }, [words, round]);
+  // Słówka są tasowane i dzielone na rundy; w każdej rundzie obie kolumny mają
+  // własną kolejność. attempt w zależnościach: „Powtórz ćwiczenie” losuje od nowa.
+  const rounds = useMemo(() => {
+    void attempt;
+    return splitIntoRounds(shuffle(words), PAIRS_PER_ROUND).map((chunk) => ({
+      pl: shuffle(chunk.map((w): Item => ({ id: `pl-${w.ru}`, text: w.pl, type: 'pl', pairId: w.ru }))),
+      ru: shuffle(chunk.map((w): Item => ({ id: `ru-${w.ru}`, text: w.ru, type: 'ru', pairId: w.ru }))),
+    }));
+  }, [words, attempt]);
+  const columns = rounds[roundIndex] ?? { pl: [], ru: [] };
 
   useEffect(
     () => () => {
       timers.current.forEach(clearTimeout);
-      window.speechSynthesis.cancel();
+      stopSpeaking();
     },
     []
   );
@@ -59,6 +66,9 @@ export const SubLessonMatch: React.FC<MatchProps> = ({ words, lessonId, onComple
       if (newMatched.length === words.length) {
         markSubLessonDone(lessonId, 'match');
         timers.current.push(window.setTimeout(() => setIsFinished(true), 700));
+      } else if (columns.pl.every((item) => newMatched.includes(item.pairId))) {
+        // Runda wyczyszczona - chwila na zniknięcie ostatniej pary i wchodzi następna.
+        timers.current.push(window.setTimeout(() => setRoundIndex((i) => i + 1), 700));
       }
       return;
     }
@@ -114,7 +124,8 @@ export const SubLessonMatch: React.FC<MatchProps> = ({ words, lessonId, onComple
         title="Dopasuj pary"
         stats={stats}
         onRetry={() => {
-          setRound((r) => r + 1);
+          setAttempt((a) => a + 1);
+          setRoundIndex(0);
           setMatchedPairIds([]);
           setWrongAttempts([]);
           setSelectedPl(null);
@@ -168,6 +179,13 @@ export const SubLessonMatch: React.FC<MatchProps> = ({ words, lessonId, onComple
       onBack={onComplete}
       progress={(matchedPairIds.length / words.length) * 100}
       progressLabel={`Dopasowane ${matchedPairIds.length} / ${words.length}`}
+      headerRight={
+        rounds.length > 1 ? (
+          <span className="badge">
+            Runda {roundIndex + 1} / {rounds.length}
+          </span>
+        ) : undefined
+      }
     >
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
         {renderColumn(columns.pl, selectedPl, -1)}
