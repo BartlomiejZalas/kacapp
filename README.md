@@ -14,7 +14,7 @@ KacApp to nowoczesna aplikacja webowa do nauki języka rosyjskiego, stworzona z 
 
 ## Technologia
 
-- React 18
+- React 19
 - TypeScript
 - Vite
 - Framer Motion (animacje)

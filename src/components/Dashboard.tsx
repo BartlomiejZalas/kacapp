@@ -35,7 +35,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onSelectLesson, onSelectGr
       <header style={{ marginBottom: '1.5rem' }}>
         <div className="flex" style={{ justifyContent: 'center', gap: '1.25rem' }}>
           <img
-            src="/favicon.svg"
+            src="/avatar.webp"
             alt=""
             style={{
               width: '84px',
