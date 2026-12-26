@@ -54,3 +54,21 @@ test('gdy wszystko się zgadza, localStorage nie jest nadpisywany', () => {
   repairStore(WORDS);
   assert.equal(store.get(SRS_KEY), before);
 });
+
+test('postęp sprzed aktualizacji lekcji przechodzi przez aktualny słownik bez zmian', async () => {
+  // Zmiana treści lekcji (podmienione słówko, nowa lekcja) nie może ruszyć kart,
+  // które użytkownik ma już w localStorage - także tych spoza obecnego słownika.
+  const { categories } = await import('../data/lessons.ts');
+  const dictionary = categories.flatMap((c) => c.lessons).flatMap((l) => [...l.words, ...l.hardWords]);
+  const before = JSON.stringify({
+    машина: { ru: 'машина', pl: 'samochód', box: 3, due: '2026-12-20', reps: 4, lapses: 1 },
+    ждать: { ru: 'ждать', pl: 'czekać', box: 1, due: '2026-12-25', reps: 2, lapses: 0 },
+    чай: { ru: 'чай', pl: 'herbata', box: 5, due: '2027-01-10', reps: 6, lapses: 0 },
+    Армия: { ru: 'Армия', pl: 'armia', box: 2, due: '2026-12-26', reps: 3, lapses: 1 },
+  });
+  store.clear();
+  store.set(SRS_KEY, before);
+  repairStore(dictionary);
+  assert.equal(store.get(SRS_KEY), before);
+  assert.equal(getAllCards().length, 4);
+});

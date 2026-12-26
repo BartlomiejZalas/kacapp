@@ -95,8 +95,8 @@ export const categories: Category[] = [
         ],
         unusualPhrases: [
           {
-            pl: 'Z cukrem vs Bez cukru',
-            ru: 'С сахаром vs Без сахара',
+            pl: 'Z cukrem / bez cukru',
+            ru: 'С сахаром / без сахара',
             explanation: 'Używamy narzędnika po "с" i dopełniacza po "без".',
             examples: [
               { pl: 'Herbata z cukrem', ru: 'Чай с сахаром' },
@@ -227,8 +227,8 @@ export const categories: Category[] = [
         ],
         unusualPhrases: [
           {
-            pl: 'Dom (budynek) vs Doma (w domu)',
-            ru: 'Дом vs Дома',
+            pl: 'Dom (budynek) / w domu',
+            ru: 'Дом / дома',
             explanation: '"Дом" to rzeczownik oznaczający budynek. "Дома" to przysłówek oznaczający miejsce pobytu.',
             examples: [
               { pl: 'To jest mój dom.', ru: 'Это мой дом' },
@@ -379,7 +379,6 @@ export const categories: Category[] = [
             ru: 'Меня зовут...',
             explanation: 'W języku rosyjskim używamy biernika zaimka + "зовут" (wołają).',
             examples: [
-              { pl: 'Ja mam na imię (Mnie wołają)', ru: 'Меня зовут' },
               { pl: 'Ty masz na imię (Ciebie wołają)', ru: 'Тебя зовут' },
               { pl: 'On ma na imię (Jego wołają)', ru: 'Его зовут' },
               { pl: 'Ona ma na imię (Ją wołają)', ru: 'Её зовут' },
@@ -391,7 +390,6 @@ export const categories: Category[] = [
             ru: 'У меня есть...',
             explanation: 'W języku rosyjskim "posiadanie" wyrażamy konstrukcją "u kogo jest co".',
             examples: [
-              { pl: 'Ja mam (U mnie jest)', ru: 'У меня есть' },
               { pl: 'Ty masz (U ciebie jest)', ru: 'У тебя есть' },
               { pl: 'On ma (U niego jest)', ru: 'У него есть' },
               { pl: 'Ona ma (U niej jest)', ru: 'У неё есть' },
@@ -402,7 +400,7 @@ export const categories: Category[] = [
         sentences: [
           { pl: 'Kto to jest?', ru: 'Кто это?' },
           { pl: 'To jest mój tata.', ru: 'Это мой папа.' },
-          { pl: 'Jak oni się nazywają?', ru: 'Как их зовут?' },
+          { pl: 'Jak ma na imię twoja siostra?', ru: 'Как зовут твою сестру?' },
           { pl: 'Mam brata.', ru: 'У меня есть брат.' },
           { pl: 'Gdzie oni mieszkają?', ru: 'Где они живут?' },
         ],
@@ -549,7 +547,7 @@ export const categories: Category[] = [
 - У вас есть вещи для декларирования?|Czy ma pan rzeczy do oclenia?
 - Нет, только личные вещи в чемоданах.|Nie, tylko rzeczy osobiste w walizkach.
 - Откройте этот большой чемодан, пожалуйста.|Proszę otworzyć tę dużą walizkę.
-- Конечно. Здесь одежда, книги и один подарок.|Ociewiście. Tutaj są ubrania, książki i jeden prezent.
+- Конечно. Здесь одежда, книги и один подарок.|Oczywiście. Tutaj są ubrania, książki i jeden prezent.
 - Что это за конверт?|Co to za koperta?
 - Это письмо для моего друга.|To jest list dla mojego przyjaciela.
 - Хорошо. Всё в порядке. Счастливого пути!|Dobrze. Wszystko w porządku. Szczęśliwej drogi!
@@ -689,7 +687,7 @@ export const categories: Category[] = [
 - Едем домой. Моя машина стоит недалеко от вокзала. Агата, дай мне твою сумку.|Jedziemy do domu. Mój samochód stoi niedaleko dworca. Agata, daj mi twoją torbę.`,
         words: [
           { pl: 'dworzec', ru: 'вокзал' },
-          { pl: 'samochód', ru: 'машина', image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=400' },
+          { pl: 'pasażer', ru: 'пассажир' },
           { pl: 'dziewczyna', ru: 'девушка', image: 'https://images.unsplash.com/photo-1517365830460-955ce3ccd263?w=400' },
           { pl: 'kobieta', ru: 'женщина', image: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400' },
           { pl: 'mężczyzna', ru: 'мужчина', image: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400' },
@@ -1006,7 +1004,7 @@ export const categories: Category[] = [
           { pl: 'miłość', ru: 'любовь' },
           { pl: 'kawiarnia', ru: 'кафе' },
           { pl: 'kwiaty', ru: 'цветы' },
-          { pl: 'prezent', ru: 'подарок' },
+          { pl: 'komplement', ru: 'комплимент' },
           { pl: 'kino', ru: 'кино' },
           { pl: 'spacer', ru: 'прогулка' },
           { pl: 'deser', ru: 'десерт' },
@@ -1044,7 +1042,7 @@ export const categories: Category[] = [
             explanation:
               'Po rosyjsku to osoba, która się podoba, jest podmiotem, a ten, komu się podoba, stoi w celowniku: мне, тебе, ему. Dlatego czasownik zmienia się razem z osobą, która się podoba - "ты нравишься", ale "они нравятся".',
             examples: [
-              { pl: 'Podobasz mi się.', ru: 'Ты мне нравишься' },
+              { pl: 'On mi się podoba.', ru: 'Он мне нравится' },
               { pl: 'Podobam ci się?', ru: 'Я тебе нравлюсь' },
               { pl: 'Podoba mi się to miejsce.', ru: 'Мне нравится это место' },
             ],
@@ -1072,7 +1070,7 @@ export const categories: Category[] = [
         enumeratives: [
           { pl: 'róże', ru: 'розы' },
           { pl: 'czekolada', ru: 'шоколад' },
-          { pl: 'restauracja', ru: 'ресторан' },
+          { pl: 'muzeum', ru: 'музей' },
           { pl: 'teatr', ru: 'театр' },
           { pl: 'park', ru: 'парк' },
           { pl: 'nabrzeże', ru: 'набережная' },
@@ -1082,14 +1080,14 @@ export const categories: Category[] = [
           { pl: 'taksówka', ru: 'такси' },
         ],
         hardWords: [
-          { pl: 'zapraszać', ru: 'приглашать' },
+          { pl: 'tęsknić', ru: 'скучать' },
           { pl: 'spotykać się', ru: 'встречаться' },
           { pl: 'zakochać się', ru: 'влюбиться' },
           { pl: 'całować', ru: 'целовать' },
           { pl: 'przytulać', ru: 'обнимать' },
           { pl: 'odprowadzić', ru: 'проводить' },
           { pl: 'zadzwonić', ru: 'позвонить' },
-          { pl: 'czekać', ru: 'ждать' },
+          { pl: 'spóźniać się', ru: 'опаздывать' },
           { pl: 'uśmiechać się', ru: 'улыбаться' },
           { pl: 'nieśmiały', ru: 'застенчивый' },
         ],
@@ -1333,8 +1331,8 @@ export const categories: Category[] = [
           { pl: 'Szukam ciepłej kurtki.', ru: 'Я ищу тёплую куртку.' },
           { pl: 'Gdzie jest przymierzalnia?', ru: 'Где примерочная?' },
           { pl: 'Jest mniejszy rozmiar?', ru: 'Есть размер поменьше?' },
-          { pl: 'Ile to kosztuje?', ru: 'Сколько это стоит?' },
-          { pl: 'Mogę zapłacić kartą?', ru: 'Можно заплатить картой?' },
+          { pl: 'Mam tylko gotówkę.', ru: 'У меня только наличные.' },
+          { pl: 'Chcę to zwrócić.', ru: 'Я хочу это вернуть.' },
           { pl: 'To za drogo.', ru: 'Это слишком дорого.' },
         ],
         enumeratives: [
@@ -1360,6 +1358,142 @@ export const categories: Category[] = [
           { pl: 'reszta', ru: 'сдача' },
           { pl: 'gotówka', ru: 'наличные' },
           { pl: 'sprzedawca', ru: 'продавец' },
+        ],
+      },
+      {
+        id: '12',
+        name: 'U lekarza',
+        icon: 'Stethoscope',
+        dialog: `- Здравствуйте, доктор! Можно войти?|Dzień dobry, panie doktorze! Można wejść?
+- Да, проходите, садитесь. На что жалуетесь?|Tak, proszę wejść i usiąść. Co panu dolega?
+- У меня болят горло и голова.|Bolą mnie gardło i głowa.
+- Давно это началось?|Dawno się to zaczęło?
+- Два дня назад. Вчера вечером поднялась температура.|Dwa dni temu. Wczoraj wieczorem podniosła się temperatura.
+- Какая у вас температура?|Jaką ma pan temperaturę?
+- Тридцать восемь и пять.|Trzydzieści osiem i pięć.
+- Кашель или насморк есть?|Jest kaszel albo katar?
+- Кашля нет, но есть сильный насморк.|Kaszlu nie ma, ale jest silny katar.
+- Откройте рот и скажите «а». Горло красное.|Proszę otworzyć usta i powiedzieć „a”. Gardło jest czerwone.
+- Это серьёзно, доктор?|Czy to poważne, panie doktorze?
+- Нет, у вас обычная простуда. Я выпишу вам рецепт.|Nie, ma pan zwykłe przeziębienie. Wypiszę panu receptę.
+- Как принимать лекарство?|Jak przyjmować lekarstwo?
+- По одной таблетке три раза в день после еды. И пейте много тёплого чая.|Po jednej tabletce trzy razy dziennie po jedzeniu. I proszę pić dużo ciepłej herbaty.
+- Спасибо, доктор. До свидания!|Dziękuję, panie doktorze. Do widzenia!
+- Выздоравливайте! Приходите в пятницу на осмотр.|Zdrowia życzę! Proszę przyjść w piątek na kontrolę.`,
+        words: [
+          { pl: 'głowa', ru: 'голова' },
+          { pl: 'gardło', ru: 'горло' },
+          { pl: 'brzuch', ru: 'живот' },
+          { pl: 'plecy', ru: 'спина' },
+          { pl: 'ręka', ru: 'рука' },
+          { pl: 'noga', ru: 'нога' },
+          { pl: 'ząb', ru: 'зуб' },
+          { pl: 'temperatura (gorączka)', ru: 'температура' },
+          { pl: 'lekarstwo', ru: 'лекарство' },
+          { pl: 'recepta', ru: 'рецепт' },
+        ],
+        conjugations: [
+          {
+            title: 'Czasownik "болеть" (chorować)',
+            rows: [
+              { pronoun: 'я', verb: 'болею' },
+              { pronoun: 'ты', verb: 'болеешь' },
+              { pronoun: 'он/она', verb: 'болеет' },
+              { pronoun: 'мы', verb: 'болеем' },
+              { pronoun: 'вы', verb: 'болеете' },
+              { pronoun: 'они', verb: 'болеют' },
+            ],
+          },
+          {
+            title: 'Czasownik "чувствовать" (czuć)',
+            rows: [
+              { pronoun: 'я', verb: 'чувствую' },
+              { pronoun: 'ты', verb: 'чувствуешь' },
+              { pronoun: 'он/она', verb: 'чувствует' },
+              { pronoun: 'мы', verb: 'чувствуем' },
+              { pronoun: 'вы', verb: 'чувствуете' },
+              { pronoun: 'они', verb: 'чувствуют' },
+            ],
+          },
+          {
+            title: 'Czasownik "принимать" (przyjmować, zażywać)',
+            rows: [
+              { pronoun: 'я', verb: 'принимаю' },
+              { pronoun: 'ты', verb: 'принимаешь' },
+              { pronoun: 'он/она', verb: 'принимает' },
+              { pronoun: 'мы', verb: 'принимаем' },
+              { pronoun: 'вы', verb: 'принимаете' },
+              { pronoun: 'они', verb: 'принимают' },
+            ],
+          },
+        ],
+        unusualPhrases: [
+          {
+            pl: 'Boli mnie... (dosł. "u mnie boli")',
+            ru: 'У меня болит',
+            explanation:
+              'Po rosyjsku ból "jest u kogoś": у меня, у тебя, у него. To, co boli, stoi w mianowniku i rządzi czasownikiem: jedna rzecz - "болит", kilka - "болят". Nie tłumacz dosłownie "меня болит" - to częsty błąd Polaków.',
+            examples: [
+              { pl: 'Boli mnie głowa.', ru: 'У меня болит голова' },
+              { pl: 'Bolą mnie nogi.', ru: 'У меня болят ноги' },
+              { pl: 'Boli cię brzuch?', ru: 'У тебя болит живот' },
+              { pl: 'Dziecko boli ząb.', ru: 'У ребёнка болит зуб' },
+            ],
+          },
+          {
+            pl: 'Jak się czujesz?',
+            ru: 'Как ты себя чувствуешь',
+            explanation:
+              'Polskie "czuć się" to po rosyjsku "чувствовать себя" - z osobnym słowem "себя", a nie z końcówką -ся. "Себя" nie zmienia się przez osoby: я чувствую себя, ты чувствуешь себя, они чувствуют себя.',
+            examples: [
+              { pl: 'Czuję się źle.', ru: 'Я чувствую себя плохо' },
+              { pl: 'Czuję się już lepiej.', ru: 'Я чувствую себя уже лучше' },
+              { pl: 'Jak się pan czuje?', ru: 'Как вы себя чувствуете' },
+            ],
+          },
+          {
+            pl: 'Chorować na grypę',
+            ru: 'Болеть гриппом',
+            explanation:
+              'Chorować "na coś" to "болеть" plus narzędnik, bez żadnego przyimka: болеть гриппом, болеть ангиной. Nie myl z "болеть за" (kibicować) ani z "болит" (boli) - to trzy różne konstrukcje jednego czasownika.',
+            examples: [
+              { pl: 'On choruje na grypę.', ru: 'Он болеет гриппом' },
+              { pl: 'Rzadko choruję.', ru: 'Я редко болею' },
+              { pl: 'Dzieci często chorują zimą.', ru: 'Дети часто болеют зимой' },
+            ],
+          },
+        ],
+        sentences: [
+          { pl: 'Co panu dolega?', ru: 'На что вы жалуетесь?' },
+          { pl: 'Mam gorączkę.', ru: 'У меня температура.' },
+          { pl: 'Muszę iść do lekarza.', ru: 'Мне нужно идти к врачу.' },
+          { pl: 'Proszę otworzyć usta.', ru: 'Откройте рот, пожалуйста.' },
+          { pl: 'Przyjmuję lekarstwo trzy razy dziennie.', ru: 'Я принимаю лекарство три раза в день.' },
+          { pl: 'Wracaj do zdrowia!', ru: 'Выздоравливай!' },
+        ],
+        enumeratives: [
+          { pl: 'poniedziałek', ru: 'понедельник' },
+          { pl: 'wtorek', ru: 'вторник' },
+          { pl: 'środa', ru: 'среда' },
+          { pl: 'czwartek', ru: 'четверг' },
+          { pl: 'piątek', ru: 'пятница' },
+          { pl: 'sobota', ru: 'суббота' },
+          { pl: 'niedziela', ru: 'воскресенье' },
+          { pl: 'wczoraj', ru: 'вчера' },
+          { pl: 'dzisiaj', ru: 'сегодня' },
+          { pl: 'jutro', ru: 'завтра' },
+        ],
+        hardWords: [
+          { pl: 'przeziębienie', ru: 'простуда' },
+          { pl: 'kaszel', ru: 'кашель' },
+          { pl: 'katar', ru: 'насморк' },
+          { pl: 'tabletka', ru: 'таблетка' },
+          { pl: 'zastrzyk', ru: 'укол' },
+          { pl: 'ciśnienie', ru: 'давление' },
+          { pl: 'pielęgniarka', ru: 'медсестра' },
+          { pl: 'przychodnia', ru: 'поликлиника' },
+          { pl: 'pogotowie ratunkowe', ru: 'скорая помощь' },
+          { pl: 'wyzdrowieć', ru: 'выздороветь' },
         ],
       },
     ],
@@ -1454,7 +1588,7 @@ export const categories: Category[] = [
         ],
         enumeratives: [
           { pl: 'Szeregowy', ru: 'Рядовой' },
-          { pl: 'Kapral', ru: 'Ефрейтор' },
+          { pl: 'Starszy szeregowy', ru: 'Ефрейтор' },
           { pl: 'Sierżant', ru: 'Сержант' },
           { pl: 'Starszy sierżant', ru: 'Старший сержант' },
           { pl: 'Chorąży', ru: 'Прапорщик' },
@@ -1475,6 +1609,180 @@ export const categories: Category[] = [
           { pl: 'obrona', ru: 'оборона' },
           { pl: 'rozejm', ru: 'перемирие' },
           { pl: 'negocjacje', ru: 'переговоры' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'stanag2',
+    name: 'STANAG 2',
+    lessons: [
+      {
+        id: 'stanag-2-lesson',
+        name: 'STANAG 2 - Służba i meldunki',
+        icon: 'Radio',
+        dialog: `- Товарищ майор, разрешите доложить!|Panie majorze, proszę o pozwolenie na złożenie meldunku!
+- Докладывайте, капитан. Какая обстановка в районе?|Meldujcie, kapitanie. Jaka jest sytuacja w rejonie?
+- Обстановка спокойная. Ночью наш взвод патрулировал дорогу к мосту.|Sytuacja jest spokojna. W nocy nasz pluton patrolował drogę do mostu.
+- Были какие-нибудь происшествия?|Czy były jakieś zdarzenia?
+- В четыре утра разведка обнаружила неизвестную машину у блокпоста.|O czwartej rano rozpoznanie wykryło nieznany samochód przy posterunku kontrolnym.
+- Какие меры вы приняли?|Jakie działania podjęliście?
+- Мы остановили машину и проверили документы. Это были местные жители.|Zatrzymaliśmy samochód i sprawdziliśmy dokumenty. To byli miejscowi mieszkańcy.
+- Потери есть?|Są straty?
+- Потерь нет. Техника в порядке, связь работает.|Strat nie ma. Sprzęt jest sprawny, łączność działa.
+- Хорошо. Как дела со снабжением?|Dobrze. Jak wygląda zaopatrzenie?
+- Боеприпасов достаточно, но нам нужны топливо и вода.|Amunicji jest dość, ale potrzebujemy paliwa i wody.
+- Понял. Завтра в шесть утра прибудет колонна с гуманитарной помощью.|Zrozumiałem. Jutro o szóstej rano przybędzie kolumna z pomocą humanitarną.
+- Какая у нас задача?|Jakie mamy zadanie?
+- Ваша рота будет охранять колонну и обеспечивать безопасность гражданского населения.|Wasza kompania będzie ochraniać kolumnę i zapewniać bezpieczeństwo ludności cywilnej.
+- Есть! Разрешите идти?|Tak jest! Czy mogę odejść?
+- Идите. Доклад жду в восемнадцать ноль-ноль.|Idźcie. Na meldunek czekam o osiemnastej zero zero.`,
+        words: [
+          { pl: 'jednostka wojskowa', ru: 'воинская часть' },
+          { pl: 'pododdział', ru: 'подразделение' },
+          { pl: 'sztab', ru: 'штаб' },
+          { pl: 'wojska lądowe', ru: 'сухопутные войска' },
+          { pl: 'siły powietrzne', ru: 'военно-воздушные силы' },
+          { pl: 'marynarka wojenna', ru: 'военно-морской флот' },
+          { pl: 'misja pokojowa', ru: 'миротворческая миссия' },
+          { pl: 'rozkaz', ru: 'приказ' },
+          { pl: 'zadanie', ru: 'задача' },
+          { pl: 'meldunek', ru: 'доклад' },
+          { pl: 'sytuacja (położenie)', ru: 'обстановка' },
+          { pl: 'rozpoznanie', ru: 'разведка' },
+          { pl: 'łączność', ru: 'связь' },
+          { pl: 'zaopatrzenie', ru: 'снабжение' },
+          { pl: 'amunicja', ru: 'боеприпасы' },
+          { pl: 'sprzęt wojskowy', ru: 'военная техника' },
+          { pl: 'straty', ru: 'потери' },
+          { pl: 'bezpieczeństwo', ru: 'безопасность' },
+          { pl: 'zagrożenie', ru: 'угроза' },
+          { pl: 'ludność cywilna', ru: 'гражданское население' },
+          { pl: 'pomoc humanitarna', ru: 'гуманитарная помощь' },
+          { pl: 'posterunek kontrolny', ru: 'блокпост' },
+        ],
+        conjugations: [
+          {
+            title: 'Czasownik "докладывать" (meldować)',
+            rows: [
+              { pronoun: 'я', verb: 'докладываю' },
+              { pronoun: 'ты', verb: 'докладываешь' },
+              { pronoun: 'он/она', verb: 'докладывает' },
+              { pronoun: 'мы', verb: 'докладываем' },
+              { pronoun: 'вы', verb: 'докладываете' },
+              { pronoun: 'они', verb: 'докладывают' },
+            ],
+          },
+          {
+            title: 'Czasownik "участвовать" (uczestniczyć)',
+            rows: [
+              { pronoun: 'я', verb: 'участвую' },
+              { pronoun: 'ты', verb: 'участвуешь' },
+              { pronoun: 'он/она', verb: 'участвует' },
+              { pronoun: 'мы', verb: 'участвуем' },
+              { pronoun: 'вы', verb: 'участвуете' },
+              { pronoun: 'они', verb: 'участвуют' },
+            ],
+          },
+          {
+            title: 'Czas przeszły: "выполнить" (wykonać)',
+            rows: [
+              { pronoun: 'он', verb: 'выполнил' },
+              { pronoun: 'она', verb: 'выполнила' },
+              { pronoun: 'оно', verb: 'выполнило' },
+              { pronoun: 'мы / вы / они', verb: 'выполнили' },
+            ],
+          },
+          {
+            title: 'Czas przyszły: "выполнить" (wykonać)',
+            rows: [
+              { pronoun: 'я', verb: 'выполню' },
+              { pronoun: 'ты', verb: 'выполнишь' },
+              { pronoun: 'он/она', verb: 'выполнит' },
+              { pronoun: 'мы', verb: 'выполним' },
+              { pronoun: 'вы', verb: 'выполните' },
+              { pronoun: 'они', verb: 'выполнят' },
+            ],
+          },
+        ],
+        unusualPhrases: [
+          {
+            pl: 'Uczestniczyć w ćwiczeniach',
+            ru: 'Участвовать в учениях',
+            explanation:
+              'Участвовать в + miejscownik, jak polskie "w czymś". Bardziej oficjalny odpowiednik to "принимать участие в..." (brać udział w...) - w meldunkach i komunikatach prasowych spotkasz obie formy.',
+            examples: [
+              { pl: 'Nasza kompania uczestniczy w ćwiczeniach.', ru: 'Наша рота участвует в учениях.' },
+              { pl: 'Braliśmy udział w misji pokojowej.', ru: 'Мы принимали участие в миротворческой миссии.' },
+              { pl: 'On uczestniczył w operacji.', ru: 'Он участвовал в операции.' },
+            ],
+          },
+          {
+            pl: 'Dowodzić batalionem',
+            ru: 'Командовать батальоном',
+            explanation:
+              'Командовать łączy się z narzędnikiem (kim? czym?), tak jak polskie "dowodzić". Ale rzeczownik "командир" wymaga dopełniacza: командир батальона - dowódca batalionu.',
+            examples: [
+              { pl: 'Major dowodzi batalionem.', ru: 'Майор командует батальоном.' },
+              { pl: 'On jest dowódcą kompanii.', ru: 'Он командир роты.' },
+              { pl: 'Kto dowodzi tą jednostką?', ru: 'Кто командует этой частью?' },
+            ],
+          },
+          {
+            pl: 'Zgodnie z rozkazem',
+            ru: 'Согласно приказу',
+            explanation:
+              'Согласно wymaga celownika, nie dopełniacza: согласно приказу, согласно плану. Polskie "na rozkaz" to "по приказу" - też z celownikiem.',
+            examples: [
+              { pl: 'Działamy zgodnie z rozkazem.', ru: 'Мы действуем согласно приказу.' },
+              { pl: 'Zgodnie z planem ćwiczenia zaczną się w poniedziałek.', ru: 'Согласно плану, учения начнутся в понедельник.' },
+              { pl: 'Na rozkaz dowódcy wróciliśmy do bazy.', ru: 'По приказу командира мы вернулись на базу.' },
+            ],
+          },
+          {
+            pl: 'Zameldować o sytuacji',
+            ru: 'Доложить об обстановке',
+            explanation:
+              'Доложить о + miejscownik (przed samogłoską "об"). Komu meldujemy - w celowniku: доложить командиру. Meldunek otwiera formuła "Разрешите доложить!", a zamyka go zwykle "Доклад окончен".',
+            examples: [
+              { pl: 'Zameldowałem dowódcy o sytuacji.', ru: 'Я доложил командиру об обстановке.' },
+              { pl: 'Proszę zameldować o stratach.', ru: 'Доложите о потерях.' },
+              { pl: 'Zadanie wykonane.', ru: 'Задача выполнена.' },
+            ],
+          },
+        ],
+        sentences: [
+          { pl: 'Wczoraj nasz pododdział wykonał zadanie.', ru: 'Вчера наше подразделение выполнило задачу.' },
+          { pl: 'W zeszłym roku służyłem na misji pokojowej.', ru: 'В прошлом году я служил в миротворческой миссии.' },
+          { pl: 'Jutro o szóstej rano zaczynamy patrol.', ru: 'Завтра в шесть утра мы начинаем патрулирование.' },
+          { pl: 'Sytuacja w rejonie jest spokojna.', ru: 'Обстановка в районе спокойная.' },
+          { pl: 'Strat nie ma, wszyscy wrócili do bazy.', ru: 'Потерь нет, все вернулись на базу.' },
+          { pl: 'Potrzebujemy posiłków i amunicji.', ru: 'Нам нужны подкрепление и боеприпасы.' },
+          { pl: 'Dowódca wydał rozkaz ewakuować ludność cywilną.', ru: 'Командир отдал приказ эвакуировать гражданское население.' },
+        ],
+        enumeratives: [
+          { pl: 'drużyna', ru: 'отделение' },
+          { pl: 'pluton', ru: 'взвод' },
+          { pl: 'kompania', ru: 'рота' },
+          { pl: 'batalion', ru: 'батальон' },
+          { pl: 'pułk', ru: 'полк' },
+          { pl: 'brygada', ru: 'бригада' },
+          { pl: 'dywizja', ru: 'дивизия' },
+          { pl: 'korpus', ru: 'корпус' },
+        ],
+        hardWords: [
+          { pl: 'zameldować', ru: 'доложить' },
+          { pl: 'wykonać zadanie', ru: 'выполнить задачу' },
+          { pl: 'wydać rozkaz', ru: 'отдать приказ' },
+          { pl: 'patrolować', ru: 'патрулировать' },
+          { pl: 'ochraniać', ru: 'охранять' },
+          { pl: 'zapewniać', ru: 'обеспечивать' },
+          { pl: 'wykryć', ru: 'обнаружить' },
+          { pl: 'ewakuować', ru: 'эвакуировать' },
+          { pl: 'natarcie', ru: 'наступление' },
+          { pl: 'odwrót', ru: 'отступление' },
+          { pl: 'posiłki (wsparcie)', ru: 'подкрепление' },
+          { pl: 'gotowość bojowa', ru: 'боевая готовность' },
         ],
       },
     ],

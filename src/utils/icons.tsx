@@ -17,6 +17,7 @@ import {
   Hash,
   Compass,
   Dumbbell,
+  Radio,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -40,6 +41,7 @@ const iconMap: Record<string, LucideIcon> = {
   Hash,
   Compass,
   Dumbbell,
+  Radio,
 };
 
 const getLessonIcon = (name: string): LucideIcon => iconMap[name] || BookOpen;
