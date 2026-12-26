@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo } from 'react';
 import type { Lesson } from '../types';
-import { useTTS } from '../hooks/useTTS';
+import { useTTS, stopSpeaking } from '../hooks/useTTS';
 import { useQuiz } from '../hooks/useQuiz';
 import { Volume2, Turtle, Ear } from 'lucide-react';
 import { LessonResult } from './LessonResult';
@@ -23,7 +23,7 @@ export const SubLessonDictation: React.FC<DictationProps> = ({ lesson, onComplet
   // zanim użytkownik ją zobaczy. Odsłuch jest zawsze pod ręką jako przycisk.
   const quiz = useQuiz(questions);
 
-  useEffect(() => () => window.speechSynthesis.cancel(), []);
+  useEffect(() => stopSpeaking, []);
 
   // Nowe pytanie - od razu je odtwarzamy.
   const currentId = quiz.current?.id;
@@ -86,7 +86,7 @@ export const SubLessonDictation: React.FC<DictationProps> = ({ lesson, onComplet
                 <button
                   type="button"
                   className="btn btn-secondary btn-icon"
-                  onClick={() => speak(answer, 'ru-RU', undefined, 0, 0.55)}
+                  onClick={() => speak(answer, { rate: 0.55 })}
                   aria-label="Odtwórz wolniej"
                 >
                   <Turtle size={22} />

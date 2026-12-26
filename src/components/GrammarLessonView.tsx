@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import type { GrammarLesson } from '../types';
-import { useTTS } from '../hooks/useTTS';
+import { useTTS, stopSpeaking } from '../hooks/useTTS';
 import { useQuiz } from '../hooks/useQuiz';
 import { ArrowRight, Volume2, Lightbulb, BookOpen } from 'lucide-react';
 import { ExerciseShell } from './ExerciseShell';
@@ -34,7 +34,7 @@ export const GrammarLessonView: React.FC<GrammarLessonViewProps> = ({ lesson, on
 
   const quiz = useQuiz(questions);
 
-  useEffect(() => () => window.speechSynthesis.cancel(), []);
+  useEffect(() => stopSpeaking, []);
 
   useEffect(() => {
     if (quiz.finished) markSubLessonDone(lesson.id, 'grammar');

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { CheckCircle2, XCircle, Volume2, HelpCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CyrillicKeyboard } from './CyrillicKeyboard';
@@ -48,6 +48,18 @@ export const QuizCard: React.FC<QuizCardProps> = ({
   isLast = false,
   requeueOnWrong = true,
 }) => {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const keyboardOpen = useRef(false);
+
+  // Pole jest wyłączane na czas pokazania odpowiedzi i traci fokus. Przy następnym
+  // pytaniu oddajemy go z powrotem - inaczej każde pytanie zaczyna się od klikania
+  // w pole. Wyjątek: otwarta klawiatura ekranowa (fokus wysunąłby na nią systemową).
+  useEffect(() => {
+    if (feedback || keyboardOpen.current) return;
+    (inputRef.current ?? textareaRef.current)?.focus();
+  }, [feedback, prompt, answer]);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (feedback) onNext();
@@ -71,6 +83,7 @@ export const QuizCard: React.FC<QuizCardProps> = ({
         <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-start' }}>
           {multiline ? (
             <textarea
+              ref={textareaRef}
               className={inputClass}
               value={input}
               onChange={(e) => onInputChange(e.target.value)}
@@ -88,6 +101,7 @@ export const QuizCard: React.FC<QuizCardProps> = ({
             />
           ) : (
             <input
+              ref={inputRef}
               className={inputClass}
               type="text"
               value={input}
@@ -101,6 +115,9 @@ export const QuizCard: React.FC<QuizCardProps> = ({
           <CyrillicKeyboard
             onInput={(char) => !feedback && onInputChange(input + char)}
             onBackspace={() => !feedback && onInputChange(input.slice(0, -1))}
+            onOpenChange={(isOpen) => {
+              keyboardOpen.current = isOpen;
+            }}
           />
         </div>
 

@@ -4,6 +4,8 @@ import { Keyboard as KeyboardIcon, X, Delete } from 'lucide-react';
 interface CyrillicKeyboardProps {
   onInput: (char: string) => void;
   onBackspace: () => void;
+  /** Informuje rodzica, czy klawiatura ekranowa jest otwarta. */
+  onOpenChange?: (isOpen: boolean) => void;
 }
 
 const rows = [
@@ -12,8 +14,12 @@ const rows = [
   ['я', 'ч', 'с', 'м', 'и', 'т', 'ь', 'б', 'ю', 'ё'],
 ];
 
-export const CyrillicKeyboard: React.FC<CyrillicKeyboardProps> = ({ onInput, onBackspace }) => {
-  const [isOpen, setIsOpen] = useState(false);
+export const CyrillicKeyboard: React.FC<CyrillicKeyboardProps> = ({ onInput, onBackspace, onOpenChange }) => {
+  const [isOpen, setIsOpenState] = useState(false);
+  const setIsOpen = (next: boolean) => {
+    setIsOpenState(next);
+    onOpenChange?.(next);
+  };
 
   // Klawiatura jest przyklejona do dołu - odsuwamy treść, by nie zasłaniała przycisków.
   useEffect(() => {

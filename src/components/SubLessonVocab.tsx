@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import type { Word } from '../types';
-import { useTTS } from '../hooks/useTTS';
+import { useTTS, stopSpeaking } from '../hooks/useTTS';
 import { useQuiz } from '../hooks/useQuiz';
 import { ArrowRight, Volume2 } from 'lucide-react';
 import { LessonResult } from './LessonResult';
@@ -33,7 +33,7 @@ export const SubLessonVocab: React.FC<VocabProps> = ({ words, lessonId, type, on
     if (phase === 'learning' && words[learnIndex]) speak(words[learnIndex].ru);
   }, [learnIndex, phase, words, speak]);
 
-  useEffect(() => () => window.speechSynthesis.cancel(), []);
+  useEffect(() => stopSpeaking, []);
 
   useEffect(() => {
     if (quiz.finished) {

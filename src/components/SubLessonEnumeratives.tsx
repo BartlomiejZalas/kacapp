@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import type { Enumerative } from '../types';
-import { useTTS } from '../hooks/useTTS';
+import { useTTS, stopSpeaking } from '../hooks/useTTS';
 import { useQuiz } from '../hooks/useQuiz';
 import { ArrowRight, Volume2 } from 'lucide-react';
 import { LessonResult } from './LessonResult';
@@ -27,7 +27,7 @@ export const SubLessonEnumeratives: React.FC<EnumProps> = ({ items, lessonId, on
     if (phase === 'learning' && items[learnIndex]) speak(items[learnIndex].ru);
   }, [phase, learnIndex, items, speak]);
 
-  useEffect(() => () => window.speechSynthesis.cancel(), []);
+  useEffect(() => stopSpeaking, []);
 
   useEffect(() => {
     if (quiz.finished) markSubLessonDone(lessonId, 'enumeratives');

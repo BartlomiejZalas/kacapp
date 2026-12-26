@@ -7,6 +7,9 @@ import { EmptyState } from './EmptyState';
 import { motion, AnimatePresence } from 'framer-motion';
 import { markSubLessonDone } from '../utils/progress';
 
+/** Oddech między kwestiami - dialog brzmi naturalniej niż czytany jednym ciągiem. */
+const LINE_GAP_MS = 350;
+
 interface DialogProps {
   dialog: string;
   lessonId: string;
@@ -18,8 +21,11 @@ export const DialogView: React.FC<DialogProps> = ({ dialog, lessonId, onComplete
   const [visibleTranslations, setVisibleTranslations] = useState<number[]>([]);
   const [showAll, setShowAll] = useState(false);
   const [playingIndex, setPlayingIndex] = useState<number | null>(null);
-  const isPlayingAll = useRef(false);
-  const { speak } = useTTS();
+  // Numer bieżącego odtwarzania. Każde „odtwórz” i „stop” go podbija, więc
+  // spóźniony koniec starej wypowiedzi nie uruchomi kolejnej linijki drugi raz.
+  const playSession = useRef(0);
+  const gapTimer = useRef<number | undefined>(undefined);
+  const { speak, stop: stopSpeaking } = useTTS();
 
   const lines = useMemo(
     () =>
@@ -33,33 +39,57 @@ export const DialogView: React.FC<DialogProps> = ({ dialog, lessonId, onComplete
     [dialog]
   );
 
-  useEffect(
-    () => () => {
-      isPlayingAll.current = false;
-      window.speechSynthesis.cancel();
-    },
-    []
-  );
-
   const stop = () => {
-    isPlayingAll.current = false;
-    window.speechSynthesis.cancel();
+    playSession.current += 1;
+    window.clearTimeout(gapTimer.current);
+    stopSpeaking();
     setPlayingIndex(null);
   };
 
-  const playSequentially = (startIndex: number) => {
-    if (!isPlayingAll.current || startIndex >= lines.length) {
-      isPlayingAll.current = false;
+  useEffect(
+    () => () => {
+      playSession.current += 1;
+      window.clearTimeout(gapTimer.current);
+      stopSpeaking();
+    },
+    [stopSpeaking]
+  );
+
+  const playFrom = (index: number, session: number) => {
+    if (session !== playSession.current) return;
+    if (index >= lines.length) {
       setPlayingIndex(null);
       return;
     }
-    setPlayingIndex(startIndex);
-    speak(lines[startIndex].ru, 'ru-RU', () => playSequentially(startIndex + 1), startIndex % 2);
+    setPlayingIndex(index);
+    speak(lines[index].ru, {
+      voiceVariant: index % 2,
+      // Następna linijka startuje po krótkiej pauzie, a nie w środku obsługi zdarzenia
+      // `end` poprzedniej - nie każdy silnik mowy dobrze znosi speak() wołane w tym
+      // miejscu (kolejka wypowiedzi bywa wtedy jeszcze w trakcie sprzątania).
+      onEnd: () => {
+        gapTimer.current = window.setTimeout(() => playFrom(index + 1, session), LINE_GAP_MS);
+      },
+    });
   };
 
   const playAll = () => {
-    isPlayingAll.current = true;
-    playSequentially(0);
+    stop();
+    playSession.current += 1;
+    playFrom(0, playSession.current);
+  };
+
+  const playLine = (index: number) => {
+    stop();
+    playSession.current += 1;
+    const session = playSession.current;
+    setPlayingIndex(index);
+    speak(lines[index].ru, {
+      voiceVariant: index % 2,
+      onEnd: () => {
+        if (session === playSession.current) setPlayingIndex(null);
+      },
+    });
   };
 
   const toggleTranslation = (idx: number) =>
@@ -117,11 +147,7 @@ export const DialogView: React.FC<DialogProps> = ({ dialog, lessonId, onComplete
                 <button
                   className="btn btn-ghost"
                   style={{ padding: '0.35rem', color: playingIndex === idx ? 'var(--primary)' : '#94a3b8' }}
-                  onClick={() => {
-                    stop();
-                    setPlayingIndex(idx);
-                    speak(line.ru, 'ru-RU', () => setPlayingIndex(null), idx % 2);
-                  }}
+                  onClick={() => playLine(idx)}
                   aria-label="Odtwórz linię"
                 >
                   <Volume2 size={16} />

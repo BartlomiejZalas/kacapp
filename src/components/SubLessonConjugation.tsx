@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import type { Conjugation } from '../types';
 import { ArrowRight, Volume2 } from 'lucide-react';
-import { useTTS } from '../hooks/useTTS';
+import { useTTS, stopSpeaking } from '../hooks/useTTS';
 import { useQuiz } from '../hooks/useQuiz';
 import { LessonResult } from './LessonResult';
 import { ExerciseShell } from './ExerciseShell';
@@ -34,7 +34,7 @@ export const SubLessonConjugation: React.FC<ConjugationProps> = ({ conjugations,
   );
   const quiz = useQuiz(questions, { onAnswerRevealed: speak });
 
-  useEffect(() => () => window.speechSynthesis.cancel(), []);
+  useEffect(() => stopSpeaking, []);
 
   useEffect(() => {
     if (quiz.finished) markSubLessonDone(lessonId, 'conjugation');

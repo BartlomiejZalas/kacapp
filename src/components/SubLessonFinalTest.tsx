@@ -1,6 +1,6 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import type { Lesson } from '../types';
-import { useTTS } from '../hooks/useTTS';
+import { useTTS, stopSpeaking } from '../hooks/useTTS';
 import { useQuiz } from '../hooks/useQuiz';
 import { GraduationCap, AlertTriangle } from 'lucide-react';
 import { LessonResult } from './LessonResult';
@@ -10,24 +10,23 @@ import { shuffle } from '../utils/shuffle';
 import { markSubLessonDone, saveBadge } from '../utils/progress';
 import { buildTestPool, PASS_THRESHOLD, TEST_LENGTH } from '../utils/exercisePools';
 
+const drawQuestions = (lesson: Lesson) => shuffle(buildTestPool(lesson)).slice(0, TEST_LENGTH);
+
 interface FinalTestProps {
   lesson: Lesson;
   onComplete: () => void;
 }
 
 export const SubLessonFinalTest: React.FC<FinalTestProps> = ({ lesson, onComplete }) => {
-  const [attempt, setAttempt] = useState(0);
   const { speak } = useTTS();
 
-  const questions = useMemo(() => {
-    void attempt; // każde podejście losuje inny zestaw
-    return shuffle(buildTestPool(lesson)).slice(0, TEST_LENGTH);
-  }, [lesson, attempt]);
+  // Zestaw pytań trzymamy w stanie: każde podejście losuje go od nowa.
+  const [questions, setQuestions] = useState(() => drawQuestions(lesson));
 
   // W teście pytania nie wracają do kolejki - jedno podejście, jedna odpowiedź.
   const quiz = useQuiz(questions, { onAnswerRevealed: speak, requeueOnWrong: false });
 
-  useEffect(() => () => window.speechSynthesis.cancel(), []);
+  useEffect(() => stopSpeaking, []);
 
   const score = quiz.stats.answers > 0 ? Math.round((quiz.stats.correct / quiz.stats.answers) * 100) : 0;
   const passed = score >= PASS_THRESHOLD;
@@ -47,8 +46,11 @@ export const SubLessonFinalTest: React.FC<FinalTestProps> = ({ lesson, onComplet
         stats={quiz.stats}
         testResult={{ score, threshold: PASS_THRESHOLD, passed }}
         onRetry={() => {
-          setAttempt((a) => a + 1);
-          quiz.restart();
+          // Nowe losowanie musi trafić prosto do quizu - samo restart() wzięłoby
+          // pytania z bieżącego renderu, czyli dokładnie ten sam zestaw co przed chwilą.
+          const next = drawQuestions(lesson);
+          setQuestions(next);
+          quiz.restartWith(next);
         }}
         retryLabel={passed ? 'Jeszcze raz, na 100%' : 'Podejdź ponownie'}
         onBack={onComplete}

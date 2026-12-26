@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Dashboard } from './components/Dashboard';
 import { LessonView } from './components/LessonView';
 import { DialogView } from './components/DialogView';
@@ -33,6 +33,17 @@ function App() {
     repairStore(lessons.flatMap((l) => [...l.words, ...l.hardWords]));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Nowy ekran zaczyna się od góry - bez tego lekcja otwarta z dołu listy pokazywała
+  // się przewinięta do połowy. Lista lekcji wraca tam, gdzie ją zostawiono.
+  const dashboardScroll = useRef(0);
+  const leaveDashboard = () => {
+    dashboardScroll.current = window.scrollY;
+  };
+  useLayoutEffect(() => {
+    const onDashboard = !currentLessonId && !showReviews && !currentGrammarId;
+    window.scrollTo(0, onDashboard ? dashboardScroll.current : 0);
+  }, [currentLessonId, currentSubLesson, showReviews, currentGrammarId]);
 
   const currentLesson = lessons.find((l) => l.id === currentLessonId);
 
@@ -71,9 +82,18 @@ function App() {
       <div className="App">
         <Dashboard
           refreshKey={refreshKey}
-          onSelectLesson={(id) => setCurrentLessonId(id)}
-          onSelectGrammar={(id) => setCurrentGrammarId(id)}
-          onOpenReviews={() => setShowReviews(true)}
+          onSelectLesson={(id) => {
+            leaveDashboard();
+            setCurrentLessonId(id);
+          }}
+          onSelectGrammar={(id) => {
+            leaveDashboard();
+            setCurrentGrammarId(id);
+          }}
+          onOpenReviews={() => {
+            leaveDashboard();
+            setShowReviews(true);
+          }}
         />
       </div>
     );

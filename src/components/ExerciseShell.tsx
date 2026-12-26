@@ -1,4 +1,5 @@
 import React from 'react';
+import { stopSpeaking } from '../hooks/useTTS';
 import { ArrowLeft } from 'lucide-react';
 
 interface ExerciseShellProps {
@@ -30,7 +31,7 @@ export const ExerciseShell: React.FC<ExerciseShellProps> = ({
       <button
         className="btn btn-secondary"
         onClick={() => {
-          window.speechSynthesis.cancel();
+          stopSpeaking();
           onBack();
         }}
       >

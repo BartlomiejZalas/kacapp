@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo } from 'react';
-import { useTTS } from '../hooks/useTTS';
+import { useTTS, stopSpeaking } from '../hooks/useTTS';
 import { useQuiz } from '../hooks/useQuiz';
 import { LessonResult } from './LessonResult';
 import { ExerciseShell } from './ExerciseShell';
@@ -21,7 +21,7 @@ export const SubLessonSentences: React.FC<SentencesProps> = ({ sentences, lesson
   );
   const quiz = useQuiz(questions, { onAnswerRevealed: speak });
 
-  useEffect(() => () => window.speechSynthesis.cancel(), []);
+  useEffect(() => stopSpeaking, []);
 
   useEffect(() => {
     if (quiz.finished) markSubLessonDone(lessonId, 'sentences');

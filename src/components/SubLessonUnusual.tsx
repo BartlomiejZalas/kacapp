@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, Zap, Volume2 } from 'lucide-react';
-import { useTTS } from '../hooks/useTTS';
+import { useTTS, stopSpeaking } from '../hooks/useTTS';
 import { useQuiz } from '../hooks/useQuiz';
 import { LessonResult } from './LessonResult';
 import { ExerciseShell } from './ExerciseShell';
@@ -28,9 +28,9 @@ export const SubLessonUnusual: React.FC<UnusualProps> = ({ phrases, lessonId, on
   const questions = useMemo(
     () =>
       phrases.flatMap((phrase) => [
-        { id: phrase.ru, prompt: phrase.pl, answer: phrase.ru, context: 'Reguła' },
+        { id: `rule-${phrase.ru}`, prompt: phrase.pl, answer: phrase.ru, context: 'Reguła' },
         ...(phrase.examples ?? []).map((ex) => ({
-          id: ex.ru,
+          id: `ex-${ex.ru}`,
           prompt: ex.pl,
           answer: ex.ru,
           context: phrase.pl,
@@ -40,7 +40,7 @@ export const SubLessonUnusual: React.FC<UnusualProps> = ({ phrases, lessonId, on
   );
   const quiz = useQuiz(questions, { onAnswerRevealed: speak });
 
-  useEffect(() => () => window.speechSynthesis.cancel(), []);
+  useEffect(() => stopSpeaking, []);
 
   useEffect(() => {
     if (quiz.finished) markSubLessonDone(lessonId, 'unusual');

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
-import { useTTS } from '../hooks/useTTS';
+import { useTTS, stopSpeaking } from '../hooks/useTTS';
 import { useQuiz, type QuizItem } from '../hooks/useQuiz';
 import { ArrowLeft, PartyPopper, CalendarClock, Layers } from 'lucide-react';
 import { QuizCard } from './QuizCard';
@@ -26,7 +26,7 @@ export const SubLessonReviews: React.FC<ReviewsProps> = ({ onBack }) => {
   const [extraRounds, setExtraRounds] = useState(0);
   const { speak } = useTTS();
 
-  useEffect(() => () => window.speechSynthesis.cancel(), []);
+  useEffect(() => stopSpeaking, []);
 
   const questions: QuizItem[] = useMemo(() => queue.map((c) => ({ id: c.ru, prompt: c.pl, answer: c.ru })), [queue]);
 

@@ -142,19 +142,22 @@ export const useQuiz = (items: QuizItem[], options: QuizOptions = {}) => {
     [items.length, state.masteredIds.length, state.answers, state.correct, state.mistakes]
   );
 
-  const restart = useCallback(() => {
+  /** Start od zera z podanym zestawem pytań (np. nowe losowanie w teście końcowym). */
+  const restartWith = useCallback((nextItems: QuizItem[]) => {
     setInput('');
     setFeedback(null);
     setState({
-      queue: items,
+      queue: nextItems,
       index: 0,
-        masteredIds: [],
+      masteredIds: [],
       mistakes: [],
       answers: 0,
       correct: 0,
-      finished: items.length === 0,
+      finished: nextItems.length === 0,
     });
-  }, [items]);
+  }, []);
+
+  const restart = useCallback(() => restartWith(items), [items, restartWith]);
 
   return {
     current,
@@ -167,6 +170,7 @@ export const useQuiz = (items: QuizItem[], options: QuizOptions = {}) => {
     giveUp,
     next,
     restart,
+    restartWith,
     stats,
     /** Postęp liczony opanowanymi pytaniami - nie „przewijaniem” kolejki. */
     progress: items.length ? (state.masteredIds.length / items.length) * 100 : 0,
